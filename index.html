@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Инсценированный макет сайта для образовательного видео про кредитное мошенничество со сбором ИИН и предоплатой за нотариальные услуги. Не настоящий сайт, форма ничего не отправляет и не сохраняет.">
+<title>АйылФинанс — Быстрые займы (демо для видео)</title>
+<style>
+  :root{
+    --bg: #F6F4EF;
+    --ink: #1F2A24;
+    --muted: #5C6A62;
+    --line: #D9D3C4;
+    --accent: #1C5631;
+    --accent-soft: #E7EFE8;
+    --card: #FFFFFF;
+    --danger: #8A3324;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height:1.5;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family: "Trebuchet MS", sans-serif;
+  }
+  header .logo{
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:0.3px;
+  }
+  header nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:22px;
+    font-size:0.92rem;
+    font-family:"Trebuchet MS", sans-serif;
+  }
+  .hero{
+    max-width:720px;
+    margin:0 auto;
+    padding:52px 20px 20px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:2rem;
+    margin:0 0 14px;
+    color:var(--accent);
+  }
+  .hero p{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .wrap{
+    max-width:640px;
+    margin:28px auto 70px;
+    padding:0 20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:34px 32px;
+  }
+  .card h2{
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:1.15rem;
+    color:var(--accent);
+    margin-top:0;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  label{
+    display:block;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:0.88rem;
+    color:var(--muted);
+    margin:16px 0 6px;
+  }
+  label .req{ color:var(--danger); }
+  input[type=text], input[type=tel], input[type=number], select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:0.95rem;
+    background:#FCFBF9;
+  }
+  input:focus, select:focus{
+    outline:2px solid var(--accent);
+    outline-offset:1px;
+  }
+  .row2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 16px;
+  }
+  .range-hint{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .amount-value{
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:1.3rem;
+    color:var(--accent);
+    font-weight:700;
+    margin-top:6px;
+  }
+  input[type=range]{
+    width:100%;
+    margin-top:10px;
+  }
+  .term-value{
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:1.1rem;
+    color:var(--accent);
+    font-weight:700;
+  }
+  .consent{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-top:22px;
+    font-size:0.82rem;
+    color:var(--muted);
+    font-family:"Trebuchet MS", sans-serif;
+  }
+  .consent input{ margin-top:3px; }
+  button.submit{
+    width:100%;
+    margin-top:26px;
+    padding:14px;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:3px;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:1.02rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  button.submit:hover{ background:#164726; }
+  .age-error{
+    display:none;
+    background:#FBEAE6;
+    color:var(--danger);
+    border:1px solid #E3B8AC;
+    border-radius:3px;
+    padding:10px 12px;
+    font-size:0.85rem;
+    font-family:"Trebuchet MS", sans-serif;
+    margin-top:10px;
+  }
+  .fine-print{
+    font-size:0.76rem;
+    color:var(--muted);
+    margin-top:26px;
+    line-height:1.6;
+  }
+
+  /* confirmation screen */
+  .screen{ display:none; }
+  .screen.active{ display:block; }
+  .confirm-card{
+    text-align:center;
+    padding:50px 32px;
+  }
+  .confirm-icon{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:1.6rem;
+    font-family:"Trebuchet MS", sans-serif;
+  }
+  .confirm-card h2{
+    border:none;
+    font-size:1.3rem;
+  }
+  .confirm-card p{
+    color:var(--muted);
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:0.95rem;
+  }
+  .notary-box{
+    text-align:left;
+    background:var(--accent-soft);
+    border:1px solid #C9DCCB;
+    border-radius:4px;
+    padding:18px 20px;
+    margin-top:24px;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:0.88rem;
+    color:#2B3A31;
+  }
+  .notary-box strong{ color:var(--accent); }
+</style>
+</head>
+<body>
+
+<!--
+  ВНИМАНИЕ: это инсценированный макет для образовательного видео о кредитном мошенничестве.
+  Это НЕ настоящий сайт. Форма ничего никуда не отправляет и не сохраняет данные.
+  Не используйте для сбора реальных персональных данных.
+-->
+
+<header>
+  <div class="logo">АйылФинанс</div>
+  <nav>
+    <a href="#">О компании</a>
+    <a href="#">Условия</a>
+    <a href="#">Контакты</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Деньги на ваши цели — без лишних походов в банк</h1>
+  <p>Заполните анкету ниже, укажите нужную сумму и срок. Решение по заявке — в течение 7 дней.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- FORM SCREEN -->
+  <div class="screen active" id="form-screen">
+    <div class="card">
+      <h2>Анкета на получение займа</h2>
+
+      <form id="loan-form">
+        <div class="row2">
+          <div>
+            <label>Фамилия <span class="req">*</span></label>
+            <input type="text" required>
+          </div>
+          <div>
+            <label>Имя <span class="req">*</span></label>
+            <input type="text" required>
+          </div>
+        </div>
+
+        <label>Отчество <span class="req">*</span></label>
+        <input type="text" required>
+
+        <div class="row2">
+          <label>Дата рождения <span class="req">*</span></label>
+        </div>
+        <input type="text" id="birthdate" placeholder="дд.мм.гггг" required>
+        <div class="age-error" id="age-error">Оформление займа доступно только с 18 до 65 лет.</div>
+
+        <label>Номер телефона <span class="req">*</span></label>
+        <input type="tel" placeholder="+7 7__ ___ __ __" required>
+
+        <label>Адрес проживания</label>
+        <input type="text" placeholder="город, улица, дом, кв.">
+
+        <label>ИИН <span class="req">*</span></label>
+        <input type="text" maxlength="12" placeholder="12 цифр" required>
+
+        <label>Нужная сумма</label>
+        <input type="range" id="amount" min="30000" max="2000000" step="10000" value="300000">
+        <div class="amount-value" id="amount-value">300 000 ₸</div>
+        <div class="range-hint">от 30 000 ₸ до 2 000 000 ₸</div>
+
+        <label style="margin-top:22px;">Срок займа</label>
+        <select id="term">
+          <option value="3">3 месяца</option>
+          <option value="6">6 месяцев</option>
+          <option value="12" selected>12 месяцев</option>
+          <option value="18">18 месяцев</option>
+          <option value="24">24 месяца</option>
+          <option value="36">36 месяцев</option>
+        </select>
+
+        <div class="consent">
+          <input type="checkbox" required>
+          <span>Я согласен(-на) на обработку персональных данных и подтверждаю, что указанные сведения верны.</span>
+        </div>
+
+        <button type="submit" class="submit">Оформить заявку</button>
+
+        <div class="fine-print">
+          Подавая заявку, вы соглашаетесь с условиями рассмотрения. Решение принимается в течение 7 рабочих дней.
+          Оформление доступно гражданам РК в возрасте от 18 до 65 лет.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION SCREEN -->
+  <div class="screen" id="confirm-screen">
+    <div class="card confirm-card">
+      <div class="confirm-icon">✓</div>
+      <h2>Заявка принята</h2>
+      <p>Спасибо! Ваша заявка передана на рассмотрение. С вами свяжутся в течение 7 дней — просим отнестись с терпением.</p>
+
+      <div class="notary-box">
+        <strong>Важно:</strong> для окончательного оформления и заверения документов потребуется оплата нотариальных услуг
+        в размере <strong>5 МРП</strong>. Реквизиты для оплаты будут направлены по указанному номеру телефона
+        после предварительного одобрения заявки.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Purely cosmetic / local — nothing here sends or stores any data anywhere.
+  const amount = document.getElementById('amount');
+  const amountValue = document.getElementById('amount-value');
+  amount.addEventListener('input', () => {
+    amountValue.textContent = Number(amount.value).toLocaleString('ru-RU') + ' ₸';
+  });
+
+  const form = document.getElementById('loan-form');
+  const ageError = document.getElementById('age-error');
+  const birthdateInput = document.getElementById('birthdate');
+
+  function parseAge(value){
+    const m = value.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+    if(!m) return null;
+    const [_, dd, mm, yyyy] = m;
+    const dob = new Date(Number(yyyy), Number(mm)-1, Number(dd));
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const hasHadBirthdayThisYear =
+      (today.getMonth() > dob.getMonth()) ||
+      (today.getMonth() === dob.getMonth() && today.getDate() >= dob.getDate());
+    if(!hasHadBirthdayThisYear) age--;
+    return age;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const age = parseAge(birthdateInput.value.trim());
+    if(age === null || age < 18 || age > 65){
+      ageError.style.display = 'block';
+      birthdateInput.focus();
+      return;
+    }
+    ageError.style.display = 'none';
+
+    document.getElementById('form-screen').classList.remove('active');
+    document.getElementById('confirm-screen').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
